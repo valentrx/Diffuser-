@@ -1,0 +1,42 @@
+# Default settings: locomotion values of the paper (Appendix C) or of the official code,
+# reduced where noted to train on a laptop (paper value in brackets).
+
+seed: 0
+device: null            # null = cuda, else mps, else cpu
+horizon: 32             # H (App. C.4); must be divisible by 2^(len(dim_mults) - 1)
+
+model:
+  dim: 32
+  dim_mults: [1, 2, 4]  # official locomotion: [1, 2, 4, 8]
+  kernel_size: 5
+
+diffusion:
+  n_steps: 20             # N (App. C.6)
+  predict_epsilon: true   # §3.1 (the official code predicts τ⁰, App. C.9: little difference)
+  action_weight: 10.0     # official code: extra weight on the first action
+  clip_denoised: false    # clip τ̂⁰ to [-1, 1] (official Maze2D setting: true)
+  goal_conditioning: false  # also inpaint the last state (goal-reaching tasks)
+
+training:
+  steps: 20000            # [500k, App. C.2]
+  batch_size: 32          # App. C.2
+  lr: 4.0e-5              # App. C.2 (write floats with a dot: PyYAML reads 4e-5 as a string)
+  ema_decay: 0.995        # official code
+  ema_start: 2000
+  ema_every: 10
+  log_every: 500
+
+value:                    # return model J_φ (§3.2)
+  discount: 0.997         # App. C.8
+  termination_penalty: -100.0  # official code
+  steps: 20000            # [official: 200k]
+  batch_size: 32
+  lr: 2.0e-4              # official code
+
+planning:
+  guide_scale: 0.1        # α (App. C.7)
+  n_plans: 64             # official code
+  sampler: ddpm           # ddpm (Algorithm 1) or ddim
+  ddim_n_steps: null      # DDIM steps (null = N)
+  eta: 0.0                # DDIM noise: 0 = deterministic, 1 = DDPM-like
+  warm_start_steps: null  # null = no warm start; K = re-noise the previous plan to level K (§5.4)

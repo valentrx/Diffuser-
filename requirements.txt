@@ -1,0 +1,7 @@
+torch
+numpy
+pyyaml
+pytest
+# for the notebook
+matplotlib
+jupyter
