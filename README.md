@@ -20,8 +20,6 @@ diffuser_remake/
   planner.py     Planner.reset() / Planner.plan(state, goal): raw state in, raw action out
   train.py       training loop with EMA, checkpoints, command line
 config.yaml      default hyperparameters, with their source (paper appendix or official code)
-docs/HOW_IT_WORKS.md   the method and the maths of the paper, and what each Python file does
-tests/           pytest tests of the parts that are easy to get wrong
 Official_Diffuser_on_our_own_dataset.ipynb   official code vs ours on a 2D maze
 ```
 
